@@ -2,7 +2,7 @@
 
 ## Phase 1 · core started
 
-The CLI implements local validation, stream probing, rational clock metadata, mono PCM extraction, SQLite schema v1, leased execution and cancellation. Seven tests include a temporary FFmpeg offset fixture. CI results pending. Cloud Linux provisioning failed with HTTP 429.
+The CLI implements local validation, stream probing, rational clock metadata, mono PCM extraction, SQLite schema v1, leased execution and cancellation. Seven tests include a temporary FFmpeg offset fixture. [First run](https://github.com/Mithil-Adepu/cutroom/actions/runs/52326465254) failed the offset sample-count check. Commit fb60ec0 rebased audio before resampling while retaining original stream clocks. The [Ubuntu 24.04 rerun](https://github.com/Mithil-Adepu/cutroom/actions/runs/52326864250) passed all seven tests in 1.338 seconds with no skips. This is test-suite time only. Cloud Linux provisioning failed with HTTP 429.
 
 ## Phase 0 · documentation complete
 

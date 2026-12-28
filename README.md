@@ -4,6 +4,8 @@ A self-hosted workspace for two editors to turn authorized recordings into short
 
 ## Phase 1 CLI
 
+[Seven core tests passed on Ubuntu](https://github.com/Mithil-Adepu/cutroom/actions/runs/52326864250) at fb60ec0, including synthetic FFmpeg extraction. Transcription and word alignment remain pending.
+
 Use Python 3.11+ and trusted FFmpeg and FFprobe binaries on PATH. On Ubuntu install python3 and ffmpeg from the distribution. There are no Python dependencies. Run from the checkout. CUTROOM_STATE defaults to .cutroom and can be exported in the shell. The example environment file is documentation only.
 
 ~~~sh
