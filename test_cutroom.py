@@ -111,7 +111,7 @@ class Core(unittest.TestCase):
         self.assertEqual(result["video_pts"] * Fraction(result["video_base"]), 3)
         with wave.open(str(self.root / result["file"]), "rb") as audio:
             self.assertEqual(audio.getparams()[:3], (1, 2, 16000))
-            self.assertTrue(15000 <= audio.getnframes() <= 17500)
+            self.assertTrue(15000 <= audio.getnframes() <= 17500, audio.getnframes())
             self.assertTrue(any(audio.readframes(16000)))
 
 

@@ -209,7 +209,7 @@ def work(con: sqlite3.Connection, folder: Path, job: str) -> None:
             wav = Path(tmp) / "audio.wav"
             run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-threads", "1",
                  "-copyts", *inputs(path), "-map", "0:a:0", "-vn", "-ac", "1",
-                 "-af", f"aresample={RATE}:async=1:first_pts={round(audio.origin * RATE)}",
+                 "-af", f"asetpts=PTS-STARTPTS,aresample={RATE}:async=1:first_pts=0",
                  "-ar", str(RATE), "-c:a", "pcm_s16le", "-fs",
                  str(MAX_SECONDS * RATE * 2 + 65536), str(wav)], 3600, pulse)
             with wave.open(str(wav), "rb") as pcm:
