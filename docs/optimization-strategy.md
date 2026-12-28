@@ -1,0 +1,10 @@
+# Resource plan for a fanless 16 GB M5 Air
+
+Research snapshot · 2026-12-28 · Vendor and paper references are supplied research, not independently rechecked. Design choices are proposals. Numerical targets are unmeasured.
+Hypothesis for unified memory including accelerator allocations. Aim for 6–10 GB peak application footprint, leaving system headroom. Budget up to 6 GB for one model and working tensors, 1 GB for decode buffers, 1 GB for indexes and caches and 2 GB for UI and overhead. These are ceilings to test. Reduce batch size or decline a backend on pressure.
+
+Run probe, streamed PCM, sparse proxy features, ASR, text ranking, selected-span vision and render serially. Spawn model processes separately and wait for exit before loading the next. Verify memory actually falls. Keep an eight-frame ring at proxy resolution. A 640×360 RGB frame costs 691200 bytes. Decode is linear in pixels processed. Sparse feature work scales with sampled frames, candidate tracking with selected frames and matching roughly cubically with faces per frame. Cap tracks and fall back to fit in crowds. Diversity takes O(CKd) for C candidates, K results and dimension d with cached maxima.
+
+Key each stage by source digest, upstream hashes, schema, runtime, weights and relevant settings. Caption color invalidates preview and render only. ASR changes invalidate word anchors and descendants. Protect pinned exports and live leases, evict least recently used disposable previews by bytes and regenerate lazily. Check free space before writing. Recover incomplete cache entries by validating manifests.
+
+Compare [VideoToolbox](https://developer.apple.com/documentation/videotoolbox) with [software encoding](https://ffmpeg.org/ffmpeg-codecs.html) at equal bitrate, then sweep bitrate for matched visual quality. Use identical filters, GOP, resolution and audio. Inspect text edges, motion and file size. Repeat cold and sustained runs with power mode, ambient conditions, wall time, swap, memory pressure and throughput by minute. If throughput decays, shorten bursts and retest. Do not infer thermal limits from one run.
