@@ -1,5 +1,9 @@
 # Project status
 
+## Phase 1 · core started
+
+The CLI implements local validation, stream probing, rational clock metadata, mono PCM extraction, SQLite schema v1, leased execution and cancellation. Seven tests include a temporary FFmpeg offset fixture. CI results pending. Cloud Linux provisioning failed with HTTP 429.
+
 ## Phase 0 · documentation complete
 
 The [index](README.md) links ten design studies and twelve decisions based on supplied research dated 2026-12-28. Local-first processing, rational timestamps, revisioned edits and a single durable worker guide implementation.
@@ -14,4 +18,4 @@ No quality, memory or speed measurements yet. [Evaluation gates](docs/benchmarki
 
 ## Next
 
-Start [Phase 1](docs/roadmap.md) with local validation, exact audio mapping, durable job transitions and synthetic integration tests. Transcription and word alignment follow within core.
+Continue Phase 1 with discontinuity and VFR fixtures, source fingerprinting, orphan cleanup, retry policy, transcription and word alignment. The current CLI has no model, editor, web service or automated queue loop.

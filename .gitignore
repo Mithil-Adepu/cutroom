@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.cutroom/
+*.sqlite*
+*.db
+*.wav
+*.mp4
+*.mov
+*.webm
+*.safetensors
+*.pt
+*.gguf
+__pycache__/
+.venv/
+.DS_Store

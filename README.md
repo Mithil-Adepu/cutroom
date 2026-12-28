@@ -2,6 +2,21 @@
 
 A self-hosted workspace for two editors to turn authorized recordings into short, source-linked edits. Review meaning, framing and captions before rendering. The local path requires no hosted inference.
 
+## Phase 1 CLI
+
+Use Python 3.11+ and trusted FFmpeg and FFprobe binaries on PATH. On Ubuntu install python3 and ffmpeg from the distribution. There are no Python dependencies. Run from the checkout. CUTROOM_STATE defaults to .cutroom and can be exported in the shell. The example environment file is documentation only.
+
+~~~sh
+python3 -m unittest -v
+job=$(python3 cutroom.py add /absolute/media recording.mp4 --authorized)
+python3 cutroom.py run "$job"
+python3 cutroom.py show "$job"
+~~~
+
+Use only your own authorized, stable local recording in a trusted directory. Supply a single filename relative to that directory. MP4 and MOV require an initial ftyp box. WebM uses the Matroska demuxer. Audio and video clocks must be present. The CLI selects the first stream of each type. No URL ingestion. Use a private local state directory. The CLI validates input but provides no hostile decoder sandbox.
+
+Run `python3 cutroom.py cancel JOB_ID` from another terminal to cancel. After a hard interruption wait 30 seconds then run the same ID to reclaim the lease. Add a new job after a terminal failure. The show command returns the WAV filename relative to the state directory and original stream clocks. Sample i maps to sample_zero + i/16000 seconds. The origin is rounded once to the nearest sample. Use continuous clocks only. Discontinuities and arbitrary edit lists need additional validation.
+
 ## Project
 
 Read [current status](PROJECT_STATUS.md) and [engineering instructions](AGENTS.md) before contributing. Phase 0 records the supplied 2026-12-28 research snapshot. Pricing and dependency observations need fresh verification before adoption.
